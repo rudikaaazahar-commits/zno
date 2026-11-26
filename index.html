@@ -4,40 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101626">
-  <title>BotStart — створи Telegram-бота</title>
+  <title>Hello — чат-помічник</title>
   <style>
-    :root{color-scheme:dark;--bg:#101626;--panel:#192238;--text:#f4f6ff;--muted:#aab4ca;--purple:#8b7bff;--mint:#83f0cc;--line:#303b55}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#302a68 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:980px;margin:auto;padding:28px 22px 70px}.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:64px}.brand{font-weight:900;font-size:21px;letter-spacing:-.5px}.brand span{color:var(--mint)}.badge{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);font-size:13px}.hero{max-width:720px;margin-bottom:34px}.eyebrow{color:var(--mint);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(42px,8vw,72px);line-height:1.04;letter-spacing:-.055em;margin:14px 0}.hero p{color:var(--muted);font-size:18px;max-width:650px}.layout{display:grid;grid-template-columns:1fr .85fr;gap:18px}.card{background:linear-gradient(145deg,#1d2943,#171f32);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 20px 70px #0002}.card h2{margin:0 0 8px;font-size:22px}.hint{margin:0 0 20px;color:var(--muted);font-size:14px}label{display:block;font-weight:750;margin:16px 0 7px}input{width:100%;border:1px solid #3c4964;background:#10182a;color:var(--text);border-radius:11px;padding:13px 14px;font:inherit;outline:none}input:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8b7bff2a}.under{font-size:12px;color:var(--muted);margin:7px 0 0}.primary,.secondary{display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:11px;padding:13px 17px;font:inherit;font-weight:850;cursor:pointer;text-decoration:none;transition:transform .2s,filter .2s}.primary{background:var(--mint);color:#14201f;width:100%;margin-top:22px}.secondary{background:#26334e;color:var(--text);border:1px solid var(--line)}.primary:hover,.secondary:hover{transform:translateY(-2px);filter:brightness(1.08)}.steps{display:grid;gap:14px;margin-top:18px}.step{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}.num{width:32px;height:32px;border-radius:10px;background:#312d61;color:#c5bdff;font-weight:900;display:grid;place-items:center}.step p{margin:2px 0;color:var(--muted);font-size:14px}.step b{color:var(--text)}.warning{margin-top:18px;padding:14px;border:1px solid #705f34;background:#322d20;border-radius:12px;color:#ffe5a0;font-size:13px}.result{display:none;margin-top:20px;border:1px solid #3b6d62;background:#18332f;border-radius:14px;padding:16px}.result.show{display:block}.result h3{margin:0 0 8px;color:var(--mint)}.result p{margin:8px 0;color:#d1e4df;font-size:14px}.result code{color:#fff;background:#101a27;border-radius:5px;padding:3px 6px}.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.foot{margin-top:25px;color:var(--muted);font-size:13px;text-align:center}@media(max-width:720px){.wrap{padding-top:20px}.nav{margin-bottom:45px}.layout{grid-template-columns:1fr}.card{padding:21px}.hero p{font-size:16px}}
+    :root{color-scheme:dark;--bg:#101626;--panel:#192238;--panel2:#202c45;--text:#f4f6ff;--muted:#aab4ca;--mint:#83f0cc;--line:#303b55;--blue:#8b7bff}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 0,#302a68 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{padding:24px 18px;border-right:1px solid var(--line);background:#101626aa}.brand{font-size:24px;font-weight:950;letter-spacing:-1px;padding:4px 10px 24px}.brand span{color:var(--mint)}.new-chat{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-weight:750;text-align:left;cursor:pointer}.side-note{margin-top:22px;padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px}.main{height:100vh;min-height:600px;display:flex;flex-direction:column;max-width:1000px;width:100%;margin:auto;padding:0 28px}.top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.top strong{font-size:15px}.status{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:6px 10px}.messages{flex:1;overflow:auto;padding:32px 0}.welcome{max-width:660px;margin:9vh auto 0;text-align:center}.spark{margin:auto auto 20px;width:56px;height:56px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#8274ff,#83f0cc);color:#152030;font-size:30px;font-weight:900}.welcome h1{font-size:clamp(34px,6vw,52px);letter-spacing:-2px;line-height:1.08;margin:0 0 12px}.welcome p{color:var(--muted);margin:0 auto 28px;max-width:520px}.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}.suggestion{background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--text);padding:13px;cursor:pointer;font:inherit}.suggestion:hover{border-color:var(--blue)}.message{max-width:760px;margin:0 auto 22px;display:flex;gap:13px;align-items:flex-start}.avatar{flex:0 0 34px;height:34px;border-radius:11px;background:var(--panel2);display:grid;place-items:center;font-size:15px;font-weight:900}.message.user .avatar{background:#393568;color:#d9d4ff}.message.assistant .avatar{background:#21453f;color:var(--mint)}.message-text{padding-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}.error{max-width:760px;margin:0 auto 18px;padding:12px 14px;border:1px solid #735b3b;background:#302819;border-radius:12px;color:#ffe4ae;font-size:14px}.composer-wrap{padding:8px 0 23px}.composer{max-width:760px;margin:auto;border:1px solid #3b4863;background:var(--panel);border-radius:17px;padding:10px;display:flex;gap:10px;align-items:flex-end;box-shadow:0 15px 50px #0003}.composer textarea{resize:none;max-height:160px;min-height:46px;flex:1;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:10px}.composer textarea::placeholder{color:#8792aa}.send{height:44px;width:46px;border:0;border-radius:12px;background:var(--mint);color:#14201f;font-size:20px;font-weight:900;cursor:pointer}.send:disabled{opacity:.5;cursor:wait}.disclaimer{text-align:center;color:#818ba0;font-size:11px;margin:9px 0 0}.typing{color:var(--muted);font-size:14px}.mobile-head{display:none}@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}.main{padding:0 16px}.top{height:60px}.mobile-head{display:block;font-size:20px;font-weight:900}.welcome{margin-top:8vh}.suggestions{grid-template-columns:1fr}.main{min-height:100dvh;height:100dvh}}
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <nav class="nav"><div class="brand">Bot<span>Start</span></div><div class="badge">Помічник зі створення Telegram-бота</div></nav>
-    <header class="hero"><div class="eyebrow">Твій бот починається тут</div><h1>Створи свого<br>Telegram-бота.</h1><p>Підготуй назву та username, а BotFather допоможе створити справжнього бота. Це офіційний спосіб Telegram — сайт не просить і не зберігає секретний токен.</p></header>
-    <section class="layout">
-      <form class="card" id="botForm">
-        <h2>Підготуй бота</h2><p class="hint">Введи бажані назву та username. Username має закінчуватися на <b>bot</b>, наприклад <code>MyCoolGameBot</code>.</p>
-        <label for="botName">Назва бота</label><input id="botName" maxlength="64" placeholder="Наприклад: Мій помічник" required>
-        <label for="botUsername">Username бота</label><input id="botUsername" maxlength="32" placeholder="Наприклад: MyCoolGameBot" required pattern="[A-Za-z][A-Za-z0-9_]{4,30}bot" aria-describedby="usernameHint"><p class="under" id="usernameHint">5–32 символи, латинські літери, цифри або _, останні символи — bot.</p>
-        <button class="primary" type="submit">Підготувати створення →</button>
-        <div class="result" id="result" aria-live="polite"><h3>Готово — створи його через BotFather</h3><p>1. Відкрий офіційний <b>@BotFather</b> і натисни Start.</p><p>2. Надішли команду <code>/newbot</code>.</p><p>3. Введи назву <code id="outName"></code>, а потім username <code id="outUsername"></code>.</p><p>4. BotFather надішле токен. Зберігай його приватно — не вставляй на цей сайт і не публікуй.</p><div class="links"><a class="primary" style="width:auto;margin:0" href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">Відкрити BotFather ↗</a><button class="secondary" id="copyCommand" type="button">Скопіювати /newbot</button></div></div>
-      </form>
-      <aside class="card"><h2>Як це працює</h2><p class="hint">Telegram дозволяє створювати ботів через свого офіційного керівника ботів — BotFather.</p><div class="steps"><div class="step"><div class="num">1</div><p><b>Придумай назву</b><br>Її бачитимуть люди в Telegram.</p></div><div class="step"><div class="num">2</div><p><b>Обери вільний username</b><br>Він має бути унікальним та закінчуватися на bot.</p></div><div class="step"><div class="num">3</div><p><b>Заверши створення в Telegram</b><br>BotFather підтвердить username і створить бота.</p></div><div class="step"><div class="num">4</div><p><b>Підключи поведінку окремо</b><br>Щоб бот відповідав автоматично, його треба налаштувати на сервері або платформі для ботів.</p></div></div><div class="warning"><b>Безпека:</b> справжній токен — це пароль від керування ботом. Ця сторінка ніколи його не запитує. Якщо токен випадково розкрився, відклич його у BotFather.</div></aside>
-    </section>
-    <footer class="foot">BotStart не є сервісом Telegram. Створення ботів відбувається в офіційному BotFather.</footer>
-  </main>
+  <div class="app">
+    <aside class="sidebar"><div class="brand">hello<span>.</span></div><button class="new-chat" id="newChat">＋ Новий чат</button><div class="side-note">Це інтерфейс чату. Щоб отримувати відповіді від ШІ, власник сайту має підключити серверний API.</div></aside>
+    <main class="main">
+      <header class="top"><div class="mobile-head">hello<span style="color:var(--mint)">.</span></div><strong>Чат-помічник</strong><span class="status" id="status">Потрібне підключення</span></header>
+      <section class="messages" id="messages" aria-live="polite">
+        <div class="welcome" id="welcome"><div class="spark">✦</div><h1>Привіт! Що будемо робити?</h1><p>Напиши повідомлення нижче. Для справжніх відповідей ШІ цей сайт потрібно з’єднати з серверним API — ключі не можна зберігати в браузері.</p><div class="suggestions"><button class="suggestion">Допоможи придумати ідею для сайту</button><button class="suggestion">Поясни складну тему простими словами</button><button class="suggestion">Допоможи написати план проєкту</button><button class="suggestion">Напиши короткий вірш українською</button></div></div>
+      </section>
+      <footer class="composer-wrap"><form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="Напиши повідомлення..." aria-label="Повідомлення" required></textarea><button class="send" id="send" aria-label="Надіслати">↑</button></form><p class="disclaimer">Hello — незалежний демонстраційний сайт, не офіційний продукт OpenAI.</p></footer>
+    </main>
+  </div>
   <script>
-    const form=document.getElementById('botForm');
-    const result=document.getElementById('result');
-    form.addEventListener('submit',event=>{
-      event.preventDefault();
-      if(!form.reportValidity()) return;
-      document.getElementById('outName').textContent=document.getElementById('botName').value.trim();
-      document.getElementById('outUsername').textContent='@'+document.getElementById('botUsername').value.trim().replace(/^@/, '');
-      result.classList.add('show');
-    });
-    document.getElementById('copyCommand').addEventListener('click',async()=>{
-      try{await navigator.clipboard.writeText('/newbot');document.getElementById('copyCommand').textContent='Скопійовано!'}catch{document.getElementById('copyCommand').textContent='Команда: /newbot'}
-    });
+    const form=document.getElementById('chatForm');
+    const input=document.getElementById('prompt');
+    const messages=document.getElementById('messages');
+    const welcome=document.getElementById('welcome');
+    const sendButton=document.getElementById('send');
+    const status=document.getElementById('status');
+    function addMessage(role,text){
+      const row=document.createElement('div');row.className='message '+role;
+      const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=role==='user'?'Я':'✦';
+      const body=document.createElement('div');body.className='message-text';body.textContent=text;
+      row.append(avatar,body);messages.appendChild(row);messages.scrollTop=messages.scrollHeight;
+    }
+    function showError(text){const box=document.createElement('div');box.className='error';box.textContent=text;messages.appendChild(box);messages.scrollTop=messages.scrollHeight;}
+    async function sendMessage(text){
+      const cleaned=text.trim();if(!cleaned)return;
+      welcome?.remove();addMessage('user',cleaned);input.value='';input.style.height='auto';sendButton.disabled=true;status.textContent='Надсилаю…';
+      const typing=document.createElement('div');typing.className='message assistant typing';typing.textContent='Очікую відповідь…';messages.appendChild(typing);messages.scrollTop=messages.scrollHeight;
+      try{
+        const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:cleaned})});
+        if(!response.ok)throw new Error(response.status===404?'API не налаштовано':'Сервер повернув помилку');
+        const data=await response.json();
+        if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('Сервер не повернув текст відповіді');
+        addMessage('assistant',data.reply);status.textContent='Підключено';
+      }catch(error){
+        showError(error.message==='API не налаштовано'?'Чат ще не підключений до ШІ. Щоб отримувати справжні відповіді, потрібен серверний endpoint /api/chat. Не вставляй секретний API-ключ у цей HTML.':'Не вдалося отримати відповідь. Перевір серверне підключення й спробуй ще раз.');
+        status.textContent='Потрібне підключення';
+      }finally{typing.remove();sendButton.disabled=false;input.focus();}
+    }
+    form.addEventListener('submit',event=>{event.preventDefault();sendMessage(input.value)});
+    input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,160)+'px'});
+    input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();form.requestSubmit()}});
+    document.querySelectorAll('.suggestion').forEach(button=>button.addEventListener('click',()=>sendMessage(button.textContent)));
+    document.getElementById('newChat').addEventListener('click',()=>location.reload());
   </script>
 </body>
 </html>
