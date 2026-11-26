@@ -2,58 +2,45 @@
 <html lang="uk">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101626">
-  <title>Hello — чат-помічник</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eaf3ff">
+  <title>Radio UA — слухай Україну</title>
   <style>
-    :root{color-scheme:dark;--bg:#101626;--panel:#192238;--panel2:#202c45;--text:#f4f6ff;--muted:#aab4ca;--mint:#83f0cc;--line:#303b55;--blue:#8b7bff}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 0,#302a68 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{padding:24px 18px;border-right:1px solid var(--line);background:#101626aa}.brand{font-size:24px;font-weight:950;letter-spacing:-1px;padding:4px 10px 24px}.brand span{color:var(--mint)}.new-chat{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-weight:750;text-align:left;cursor:pointer}.side-note{margin-top:22px;padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:13px}.main{height:100vh;min-height:600px;display:flex;flex-direction:column;max-width:1000px;width:100%;margin:auto;padding:0 28px}.top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.top strong{font-size:15px}.status{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:6px 10px}.messages{flex:1;overflow:auto;padding:32px 0}.welcome{max-width:660px;margin:9vh auto 0;text-align:center}.spark{margin:auto auto 20px;width:56px;height:56px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(135deg,#8274ff,#83f0cc);color:#152030;font-size:30px;font-weight:900}.welcome h1{font-size:clamp(34px,6vw,52px);letter-spacing:-2px;line-height:1.08;margin:0 0 12px}.welcome p{color:var(--muted);margin:0 auto 28px;max-width:520px}.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}.suggestion{background:var(--panel);border:1px solid var(--line);border-radius:13px;color:var(--text);padding:13px;cursor:pointer;font:inherit}.suggestion:hover{border-color:var(--blue)}.message{max-width:760px;margin:0 auto 22px;display:flex;gap:13px;align-items:flex-start}.avatar{flex:0 0 34px;height:34px;border-radius:11px;background:var(--panel2);display:grid;place-items:center;font-size:15px;font-weight:900}.message.user .avatar{background:#393568;color:#d9d4ff}.message.assistant .avatar{background:#21453f;color:var(--mint)}.message-text{padding-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}.error{max-width:760px;margin:0 auto 18px;padding:12px 14px;border:1px solid #735b3b;background:#302819;border-radius:12px;color:#ffe4ae;font-size:14px}.composer-wrap{padding:8px 0 23px}.composer{max-width:760px;margin:auto;border:1px solid #3b4863;background:var(--panel);border-radius:17px;padding:10px;display:flex;gap:10px;align-items:flex-end;box-shadow:0 15px 50px #0003}.composer textarea{resize:none;max-height:160px;min-height:46px;flex:1;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:10px}.composer textarea::placeholder{color:#8792aa}.send{height:44px;width:46px;border:0;border-radius:12px;background:var(--mint);color:#14201f;font-size:20px;font-weight:900;cursor:pointer}.send:disabled{opacity:.5;cursor:wait}.disclaimer{text-align:center;color:#818ba0;font-size:11px;margin:9px 0 0}.typing{color:var(--muted);font-size:14px}.mobile-head{display:none}@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{display:none}.main{padding:0 16px}.top{height:60px}.mobile-head{display:block;font-size:20px;font-weight:900}.welcome{margin-top:8vh}.suggestions{grid-template-columns:1fr}.main{min-height:100dvh;height:100dvh}}
+    :root{--bg:#edf4ff;--ink:#14213a;--blue:#2f66db;--yellow:#ffd44a;--card:#fff;--muted:#728096}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}header{height:78px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 7%;box-shadow:0 4px 20px #4d668012}.brand{font-size:25px;font-weight:950}.brand span{color:var(--blue)}nav{display:flex;gap:25px}nav a{color:var(--muted);text-decoration:none;font-weight:750}nav a.active{color:var(--ink)}main{max-width:1180px;margin:auto;padding:45px 24px 120px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;margin-bottom:32px}.hero h1{font-size:62px;line-height:.96;letter-spacing:-4px;margin:0}.hero h1 span{color:var(--blue)}.search{background:#fff;border-radius:16px;padding:9px;display:flex;box-shadow:0 12px 35px #486ba31a}.search input{flex:1;border:0;outline:0;padding:10px;font:inherit}.search button{border:0;border-radius:11px;background:var(--blue);color:#fff;padding:11px 17px;font-weight:800}.player{background:var(--ink);color:#fff;border-radius:22px;padding:20px;display:grid;grid-template-columns:72px 1fr auto;gap:15px;align-items:center}.cover{width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--blue),#70d4c7);display:grid;place-items:center;font-size:30px}.now small{display:block;color:#9eacc2}.now strong{display:block;font-size:18px}.play{width:52px;height:52px;border:0;border-radius:50%;background:var(--yellow);color:var(--ink);font-size:20px;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.station{border:0;border-radius:17px;background:var(--card);padding:12px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 8px 22px #3c5f9412}.station:hover,.station.active{outline:3px solid #7ca1f0}.station-icon{height:118px;border-radius:12px;background:#dfe8f7;display:grid;place-items:center;font-weight:950;font-size:24px;color:var(--blue)}.station:nth-child(3n) .station-icon{background:#fff0ca;color:#9a6b00}.station:nth-child(4n) .station-icon{background:#daf3ed;color:#167c70}.station-name{display:block;font-weight:900;margin:11px 2px 2px}.genre{display:block;color:var(--muted);font-size:12px;margin-left:2px}.mini-player{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(760px,calc(100% - 32px));background:#fff;border:1px solid #dce5f3;border-radius:16px;padding:10px 12px;display:none;align-items:center;gap:12px;box-shadow:0 14px 50px #253a641f}.mini-player.show{display:flex}.mini-player button{border:0;width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;cursor:pointer}.mini-info{flex:1}.mini-info b,.mini-info small{display:block}.mini-info small{color:var(--muted)}@media(max-width:900px){.hero{grid-template-columns:1fr}.hero h1{font-size:48px}.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}}@media(max-width:450px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:42px}.station-icon{height:96px}}
   </style>
 </head>
 <body>
-  <div class="app">
-    <aside class="sidebar"><div class="brand">hello<span>.</span></div><button class="new-chat" id="newChat">＋ Новий чат</button><div class="side-note">Це інтерфейс чату. Щоб отримувати відповіді від ШІ, власник сайту має підключити серверний API.</div></aside>
-    <main class="main">
-      <header class="top"><div class="mobile-head">hello<span style="color:var(--mint)">.</span></div><strong>Чат-помічник</strong><span class="status" id="status">Потрібне підключення</span></header>
-      <section class="messages" id="messages" aria-live="polite">
-        <div class="welcome" id="welcome"><div class="spark">✦</div><h1>Привіт! Що будемо робити?</h1><p>Напиши повідомлення нижче. Для справжніх відповідей ШІ цей сайт потрібно з’єднати з серверним API — ключі не можна зберігати в браузері.</p><div class="suggestions"><button class="suggestion">Допоможи придумати ідею для сайту</button><button class="suggestion">Поясни складну тему простими словами</button><button class="suggestion">Допоможи написати план проєкту</button><button class="suggestion">Напиши короткий вірш українською</button></div></div>
-      </section>
-      <footer class="composer-wrap"><form class="composer" id="chatForm"><textarea id="prompt" rows="1" placeholder="Напиши повідомлення..." aria-label="Повідомлення" required></textarea><button class="send" id="send" aria-label="Надіслати">↑</button></form><p class="disclaimer">Hello — незалежний демонстраційний сайт, не офіційний продукт OpenAI.</p></footer>
-    </main>
-  </div>
-  <script>
-    const form=document.getElementById('chatForm');
-    const input=document.getElementById('prompt');
-    const messages=document.getElementById('messages');
-    const welcome=document.getElementById('welcome');
-    const sendButton=document.getElementById('send');
-    const status=document.getElementById('status');
-    function addMessage(role,text){
-      const row=document.createElement('div');row.className='message '+role;
-      const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=role==='user'?'Я':'✦';
-      const body=document.createElement('div');body.className='message-text';body.textContent=text;
-      row.append(avatar,body);messages.appendChild(row);messages.scrollTop=messages.scrollHeight;
-    }
-    function showError(text){const box=document.createElement('div');box.className='error';box.textContent=text;messages.appendChild(box);messages.scrollTop=messages.scrollHeight;}
-    async function sendMessage(text){
-      const cleaned=text.trim();if(!cleaned)return;
-      welcome?.remove();addMessage('user',cleaned);input.value='';input.style.height='auto';sendButton.disabled=true;status.textContent='Надсилаю…';
-      const typing=document.createElement('div');typing.className='message assistant typing';typing.textContent='Очікую відповідь…';messages.appendChild(typing);messages.scrollTop=messages.scrollHeight;
-      try{
-        const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:cleaned})});
-        if(!response.ok)throw new Error(response.status===404?'API не налаштовано':'Сервер повернув помилку');
-        const data=await response.json();
-        if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('Сервер не повернув текст відповіді');
-        addMessage('assistant',data.reply);status.textContent='Підключено';
-      }catch(error){
-        showError(error.message==='API не налаштовано'?'Чат ще не підключений до ШІ. Щоб отримувати справжні відповіді, потрібен серверний endpoint /api/chat. Не вставляй секретний API-ключ у цей HTML.':'Не вдалося отримати відповідь. Перевір серверне підключення й спробуй ще раз.');
-        status.textContent='Потрібне підключення';
-      }finally{typing.remove();sendButton.disabled=false;input.focus();}
-    }
-    form.addEventListener('submit',event=>{event.preventDefault();sendMessage(input.value)});
-    input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,160)+'px'});
-    input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();form.requestSubmit()}});
-    document.querySelectorAll('.suggestion').forEach(button=>button.addEventListener('click',()=>sendMessage(button.textContent)));
-    document.getElementById('newChat').addEventListener('click',()=>location.reload());
-  </script>
+<header><div class="brand">Radio<span>UA</span></div><nav><a class="active" href="#">Головна</a><a href="#stations">Станції</a><a href="#stations">Категорії</a></nav></header>
+<main>
+  <section class="hero"><div><h1>Слухай <span>Україну.</span></h1><p style="color:var(--muted)">10 популярних українських радіостанцій в одному місці.</p></div><div class="search"><input id="search" placeholder="Знайти радіостанцію"><button id="searchButton">Пошук</button></div></section>
+  <section class="player" id="player"><div class="cover" id="cover">▶</div><div class="now"><small>ЗАРАЗ ГРАЄ</small><strong id="nowName">Обери станцію</strong></div><button class="play" id="mainPlay">▶</button></section>
+  <h2 style="margin:28px 0 14px">Усі станції</h2>
+  <section class="grid" id="stations"></section>
+</main>
+<div class="mini-player" id="miniPlayer"><button id="miniPlay">▶</button><div class="mini-info"><b id="miniName">—</b><small>Прямий ефір</small></div></div>
+<audio id="audio" preload="none"></audio>
+<script>
+const stations=[
+  {name:'Radio Bayraktar',short:'BAYR',genre:'Українська музика',url:'https://bayraktar-radio.stream.laut.fm/bayraktar_radio',home:'https://www.laut.fm/bayraktar_radio'},
+  {name:'KISS FM Ukraine',short:'KISS',genre:'Поп та танцювальна музика',url:'https://online.kissfm.ua/KissFM_HD',home:'https://kiss.fm/'},
+  {name:'Хіт FM',short:'ХІТ',genre:'Хіти',url:'https://online.hitfm.ua/HitFM_HD',home:'https://hit.fm/'},
+  {name:'LUX FM',short:'LUX',genre:'Українські та світові хіти',url:'https://online.lux.fm/lux_live',home:'https://lux.fm/'},
+  {name:'Радіо Хіт',short:'ХІТ',genre:'Поп-хіти',url:'https://icecast-ua.cdn.7signals.com/hit',home:'https://radiohit.ua/'},
+  {name:'Радіо Промінь',short:'ПРОМІНЬ',genre:'Українське радіо',url:'https://radio.nrcu.gov.ua/stream/nrcu12.mp3',home:'https://promin.gov.ua/'},
+  {name:'Радіо Перемога',short:'ПЕРЕМОГА',genre:'Українська музика',url:'https://radio.nrcu.gov.ua/stream/nrcu11.mp3',home:'https://ukr.radio/'},
+  {name:'Радіо Європа Плюс Україна',short:'EUROPA+',genre:'Поп та dance',url:'https://online.radiorelax.ua/EuropaPlus_HD',home:'https://europaplus.ua/'},
+  {name:'Radio Relax',short:'RELAX',genre:'Спокійна музика',url:'https://online.radiorelax.ua/RadioRelax_HD',home:'https://radiorelax.ua/'},
+  {name:'NRJ Ukraine',short:'NRJ',genre:'Сучасні хіти',url:'https://online.nrj.ua/NRJ_HD',home:'https://nrj.ua/'}
+];
+const grid=document.getElementById('stations'),audio=document.getElementById('audio'),search=document.getElementById('search');let current=null;
+function render(list){grid.innerHTML='';list.forEach((station,index)=>{const button=document.createElement('button');button.className='station';button.innerHTML=`<div class="station-icon">${station.short}</div><span class="station-name"></span><span class="genre">${station.genre}</span>`;button.querySelector('.station-name').textContent=station.name;button.onclick=()=>selectStation(station,button);grid.appendChild(button)});}
+function selectStation(station,button){document.querySelectorAll('.station').forEach(x=>x.classList.remove('active'));if(button)button.classList.add('active');current=station;document.getElementById('nowName').textContent=station.name;document.getElementById('miniName').textContent=station.name;document.getElementById('cover').textContent=station.short.slice(0,3);document.getElementById('miniPlayer').classList.add('show');playStation();}
+async function playStation(){if(!current)return;try{if(!audio.src||!audio.src.includes(current.url)){audio.src=current.url}await audio.play();setPlaying(true)}catch(e){setPlaying(false);alert('Потік недоступний у вашому браузері або заблокований публічним доступом станції. Спробуйте офіційний сайт: '+current.home)}}
+function setPlaying(value){document.getElementById('mainPlay').textContent=value?'Ⅱ':'▶';document.getElementById('miniPlay').textContent=value?'Ⅱ':'▶'}
+function toggle(){if(!current){if(stations[0]){const first=document.querySelector('.station');selectStation(stations[0],first)}return}if(!audio.paused){audio.pause();setPlaying(false)}else playStation()}
+document.getElementById('mainPlay').onclick=toggle;document.getElementById('miniPlay').onclick=toggle;
+search.oninput=()=>render(stations.filter(s=>s.name.toLowerCase().includes(search.value.toLowerCase())||s.genre.toLowerCase().includes(search.value.toLower())).sort((a,b)=>a.name.localeCompare(b.name,'uk')));
+document.getElementById('searchButton').onclick=()=>search.dispatchEvent(new Event('input'));render(stations);
+</script>
 </body>
 </html>
